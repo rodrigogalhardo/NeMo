@@ -14,8 +14,8 @@ from nemo.collections.llm.recipes.log.default import default_log, default_resume
 from nemo.collections.llm.recipes.optim.adam import distributed_fused_adam_with_cosine_annealing
 from nemo.collections.llm.recipes.precision.mixed_precision import bf16_mixed_plugin
 from nemo.collections.llm.utils import Config, Partial
-from nemo.utils.exp_manager import TimingCallback
 from nemo.lightning.pytorch.callbacks.moe_token_drop import MegatronExpertParallelTokenDrop
+from nemo.utils.exp_manager import TimingCallback
 
 NAME = "mixtral_8x3b"
 
@@ -95,6 +95,7 @@ def pretrain_recipe(
         resume=default_resume(),
     )
 
+
 def pretrain_recipe_performance(
     name: str, ckpt_dir: str, num_nodes: int, num_gpus_per_node: int, fn: Callable = pretrain
 ) -> Partial:
@@ -104,6 +105,7 @@ def pretrain_recipe_performance(
 
     recipe.trainer.callbacks.append(Config(MegatronExpertParallelTokenDrop))
     return recipe
+
 
 def hf_resume() -> Config[nl.AutoResume]:
     return Config(
