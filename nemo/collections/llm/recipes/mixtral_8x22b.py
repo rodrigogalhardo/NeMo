@@ -78,9 +78,9 @@ def pretrain_recipe(
         model=model(),
         trainer=trainer(
             tensor_parallelism=8,
-            pipeline_parallelism=8,
+            pipeline_parallelism=2,
             pipeline_parallelism_type=torch.bfloat16,
-            virtual_pipeline_parallelism=7,
+            virtual_pipeline_parallelism=None,
             context_parallelism=1,
             sequence_parallelism=True,
             expert_parallelism=1,

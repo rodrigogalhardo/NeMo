@@ -84,7 +84,7 @@ def pretrain_recipe(
             virtual_pipeline_parallelism=None,
             context_parallelism=1,
             sequence_parallelism=False,
-            expert_parallelism=2,
+            expert_parallelism=8,
             num_nodes=num_nodes,
             num_gpus_per_node=num_gpus_per_node,
             callbacks=[Config(TimingCallback)],
