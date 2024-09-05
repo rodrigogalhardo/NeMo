@@ -94,6 +94,16 @@ def pretrain_recipe(
         resume=default_resume(),
     )
 
+def pretrain_recipe_performance(
+    name: str, ckpt_dir: str, num_nodes: int, num_gpus_per_node: int, fn: Callable = pretrain
+) -> Partial:
+    recipe = pretrain_recipe(
+        name=name, ckpt_dir=ckpt_dir, num_nodes=num_nodes, num_gpus_per_node=num_gpus_per_node, fn=fn
+    )
+
+    recipe.trainer.callbacks.append(Config(MegatronExpertParallelTokenDrop))
+    return recipe
+
 
 def hf_resume() -> Config[nl.AutoResume]:
     return Config(
