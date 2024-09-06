@@ -14,6 +14,8 @@ from nemo.collections.llm.recipes.log.default import default_log, default_resume
 from nemo.collections.llm.recipes.optim.adam import distributed_fused_adam_with_cosine_annealing
 from nemo.collections.llm.recipes.precision.mixed_precision import bf16_mixed_plugin
 from nemo.collections.llm.utils import Config, Partial
+from nemo.lightning.pytorch.callbacks.megatron_comm_overlap import MegatronCommOverlapCallback
+from nemo.lightning.pytorch.callbacks.moe_token_drop import MegatronTokenDropCallback
 from nemo.utils.exp_manager import TimingCallback
 
 NAME = "mixtral_8x22b"
@@ -77,11 +79,11 @@ def pretrain_recipe(
         fn,
         model=model(),
         trainer=trainer(
-            tensor_parallelism=4,
+            tensor_parallelism=2,
             pipeline_parallelism=4,
             pipeline_parallelism_type=torch.bfloat16,
             virtual_pipeline_parallelism=14,
-            context_parallelism=8,
+            context_parallelism=2,
             sequence_parallelism=True,
             expert_parallelism=8,
             num_nodes=num_nodes,
